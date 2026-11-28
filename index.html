@@ -357,6 +357,12 @@ body::after {
   transform: translateY(-10px) scale(1.05); letter-spacing: 1px;
 }
 
+.link-shopee:hover {
+  background: #EE4D2D; color: white; border-color: #EE4D2D;
+  box-shadow: 0 20px 50px rgba(238, 77, 45, 0.6);
+  transform: translateY(-10px) scale(1.05); letter-spacing: 1px;
+}
+
 /* ===== RANDOM PHOTO BACKGROUND ===== */
 #photo-bg {
   position: fixed;
@@ -469,6 +475,7 @@ body::after {
     <a class="link link-saweria     reveal" href="https://saweria.co/si4bgame" target="_blank" rel="noopener noreferrer">☕ Saweria</a>
     <a class="link link-kodeboombox reveal" href="https://whatsapp.com/channel/0029VbBHYg62UPBPo4he8q3s" target="_blank" rel="noopener noreferrer">💬 Kode Boombox</a>
     <a class="link link-discord     reveal" href="https://discord.com/users/1204632260192510075" target="_blank" rel="noopener noreferrer">🎮 Discord</a>
+    <a class="link link-shopee      reveal" href="https://collshp.com/kurator.pilihan" target="_blank" rel="noopener noreferrer">🛍️ Shopee</a>
   </div>
 
 <script>
@@ -553,27 +560,30 @@ function generateMeteors() {
   });
 }
 
-window.onload = () => {
+document.addEventListener("DOMContentLoaded", () => {
   generateRandomPhotos();
   generateParticles();
   generateMeteors();
 
   setTimeout(() => {
     const loading = document.getElementById("loading");
+    const content = document.getElementById("content");
+
     loading.classList.add("fade-out");
-    loading.addEventListener("transitionend", () => {
+
+    // Fallback timer: content tetap muncul walaupun transitionend tidak terpanggil.
+    setTimeout(() => {
       loading.style.display = "none";
-      // Tampilkan content lalu trigger animasi reveal
-      const content = document.getElementById("content");
       content.style.display = "block";
+
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           content.querySelectorAll(".reveal").forEach(el => el.classList.add("go"));
         });
       });
-    }, { once: true });
+    }, 650);
   }, 2000);
-};
+});
 </script>
 </body>
 </html>
